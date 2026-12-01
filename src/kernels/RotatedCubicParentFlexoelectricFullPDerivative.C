@@ -250,18 +250,12 @@ RotatedCubicParentFlexoelectricFullPDerivative::computeQpJacobian()
   const Real p2 = _polar_z[_qp];
   const Real g00 = _polar_x_grad[_qp](0)*Utility::pow<2>(ct) + _polar_x_grad[_qp](1)*ct*st + _polar_y_grad[_qp](0)*ct*st + _polar_y_grad[_qp](1)*Utility::pow<2>(st);
   const Real g01 = -_polar_x_grad[_qp](0)*ct*st + _polar_x_grad[_qp](1)*Utility::pow<2>(ct) - _polar_y_grad[_qp](0)*Utility::pow<2>(st) + _polar_y_grad[_qp](1)*ct*st;
-  const Real g02 = _polar_x_grad[_qp](2)*ct + _polar_y_grad[_qp](2)*st;
   const Real g10 = -_polar_x_grad[_qp](0)*ct*st - _polar_x_grad[_qp](1)*Utility::pow<2>(st) + _polar_y_grad[_qp](0)*Utility::pow<2>(ct) + _polar_y_grad[_qp](1)*ct*st;
   const Real g11 = _polar_x_grad[_qp](0)*Utility::pow<2>(st) - _polar_x_grad[_qp](1)*ct*st - _polar_y_grad[_qp](0)*ct*st + _polar_y_grad[_qp](1)*Utility::pow<2>(ct);
-  const Real g12 = -_polar_x_grad[_qp](2)*st + _polar_y_grad[_qp](2)*ct;
-  const Real g20 = _polar_z_grad[_qp](0)*ct + _polar_z_grad[_qp](1)*st;
-  const Real g21 = -_polar_z_grad[_qp](0)*st + _polar_z_grad[_qp](1)*ct;
   const Real g22 = _polar_z_grad[_qp](2);
   const Real e00 = _strain[_qp](0,0)*Utility::pow<2>(ct) + 2*_strain[_qp](0,1)*ct*st + _strain[_qp](1,1)*Utility::pow<2>(st);
   const Real e01 = -_strain[_qp](0,0)*ct*st + _strain[_qp](0,1)*Utility::pow<2>(ct) - _strain[_qp](0,1)*Utility::pow<2>(st) + _strain[_qp](1,1)*ct*st;
-  const Real e02 = _strain[_qp](0,2)*ct + _strain[_qp](1,2)*st;
   const Real e11 = _strain[_qp](0,0)*Utility::pow<2>(st) - 2*_strain[_qp](0,1)*ct*st + _strain[_qp](1,1)*Utility::pow<2>(ct);
-  const Real e12 = -_strain[_qp](0,2)*st + _strain[_qp](1,2)*ct;
   const Real e22 = _strain[_qp](2,2);
   // test-function gradient in the crystal frame
   const Real gt0 = _grad_test[_i][_qp](0)*ct + _grad_test[_i][_qp](1)*st;
@@ -748,19 +742,10 @@ RotatedCubicParentFlexoelectricFullPDerivative::computeQpStrainDerivative(unsign
 {
   const Real ct = std::cos(_twist[_qp]);
   const Real st = std::sin(_twist[_qp]);
-  // polarization, its gradient and the total strain in the crystal frame
+  // polarization in the crystal frame
   const Real p0 = _polar_x[_qp]*ct + _polar_y[_qp]*st;
   const Real p1 = -_polar_x[_qp]*st + _polar_y[_qp]*ct;
   const Real p2 = _polar_z[_qp];
-  const Real g00 = _polar_x_grad[_qp](0)*Utility::pow<2>(ct) + _polar_x_grad[_qp](1)*ct*st + _polar_y_grad[_qp](0)*ct*st + _polar_y_grad[_qp](1)*Utility::pow<2>(st);
-  const Real g01 = -_polar_x_grad[_qp](0)*ct*st + _polar_x_grad[_qp](1)*Utility::pow<2>(ct) - _polar_y_grad[_qp](0)*Utility::pow<2>(st) + _polar_y_grad[_qp](1)*ct*st;
-  const Real g02 = _polar_x_grad[_qp](2)*ct + _polar_y_grad[_qp](2)*st;
-  const Real g10 = -_polar_x_grad[_qp](0)*ct*st - _polar_x_grad[_qp](1)*Utility::pow<2>(st) + _polar_y_grad[_qp](0)*Utility::pow<2>(ct) + _polar_y_grad[_qp](1)*ct*st;
-  const Real g11 = _polar_x_grad[_qp](0)*Utility::pow<2>(st) - _polar_x_grad[_qp](1)*ct*st - _polar_y_grad[_qp](0)*ct*st + _polar_y_grad[_qp](1)*Utility::pow<2>(ct);
-  const Real g12 = -_polar_x_grad[_qp](2)*st + _polar_y_grad[_qp](2)*ct;
-  const Real g20 = _polar_z_grad[_qp](0)*ct + _polar_z_grad[_qp](1)*st;
-  const Real g21 = -_polar_z_grad[_qp](0)*st + _polar_z_grad[_qp](1)*ct;
-  const Real g22 = _polar_z_grad[_qp](2);
   // test-function gradient in the crystal frame
   const Real gt0 = _grad_test[_i][_qp](0)*ct + _grad_test[_i][_qp](1)*st;
   const Real gt1 = -_grad_test[_i][_qp](0)*st + _grad_test[_i][_qp](1)*ct;
