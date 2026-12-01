@@ -43,8 +43,8 @@ ComputeCubicParentElectrostrictiveStrain::ComputeCubicParentElectrostrictiveStra
   _Q12(getMaterialProperty<Real>("Q12")),
   _Q44(getMaterialProperty<Real>("Q44")),
   _vals(6),
-  _cubic_parent_electrostrictive_strain(),
-  _deigenstrain(3, nullptr)
+  _deigenstrain(3, nullptr),
+  _cubic_parent_electrostrictive_strain()
 {
   const std::vector<std::string> comps = {"polar_x", "polar_y", "polar_z"};
   for (unsigned int k = 0; k < 3; ++k)

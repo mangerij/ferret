@@ -44,8 +44,8 @@ ComputeRotatedCubicParentElectrostrictiveStrain::ComputeRotatedCubicParentElectr
   _Q44(getMaterialProperty<Real>("Q44")),
   _twist(getMaterialProperty<Real>("twist")),
   _vals(6),
-  _rotated_cubic_parent_electrostrictive_strain(),
-  _deigenstrain(3, nullptr)
+  _deigenstrain(3, nullptr),
+  _rotated_cubic_parent_electrostrictive_strain()
 {
   const std::vector<std::string> comps = {"polar_x", "polar_y", "polar_z"};
   for (unsigned int k = 0; k < 3; ++k)

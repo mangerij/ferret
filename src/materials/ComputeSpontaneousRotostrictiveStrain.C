@@ -43,8 +43,8 @@ ComputeSpontaneousRotostrictiveStrain::ComputeSpontaneousRotostrictiveStrain(con
   _R12(getMaterialProperty<Real>("R12")),
   _R44(getMaterialProperty<Real>("R44")),
   _vals(6),
- _rotostrictive_strain(),
-  _deigenstrain(3, nullptr)
+ _deigenstrain(3, nullptr),
+  _rotostrictive_strain()
 {
   const std::vector<std::string> comps = {"antiphase_A_x", "antiphase_A_y", "antiphase_A_z"};
   for (unsigned int k = 0; k < 3; ++k)
