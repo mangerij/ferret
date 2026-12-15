@@ -297,7 +297,7 @@ AFMSingleIonCubicSixthAnisotropy::computeQpOffDiagJacobian(unsigned int jvar)
       }
       else if (jvar == _mag2_y_var)
       {
-        return (-2.0*_g0mu0Ms[_qp]*(_K1c[_qp] + (Utility::pow<2>(_antiphase_A_x[_qp]) + Utility::pow<2>(_antiphase_A_y[_qp]) + Utility::pow<2>(_antiphase_A_z[_qp]))*_Kt[_qp])*_mag2_x[_qp]*_mag2_y[_qp]*(2.0*(-Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_y[_qp]))*_mag2_z[_qp] + _alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_y[_qp]) - 6.0*Utility::pow<2>(_mag2_z[_qp])))*_phi[_j][_qp]*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+        return (-2.0*_g0mu0Ms[_qp]*(_K1c[_qp] + (Utility::pow<2>(_antiphase_A_x[_qp]) + Utility::pow<2>(_antiphase_A_y[_qp]) + Utility::pow<2>(_antiphase_A_z[_qp]))*_Kt[_qp])*_mag2_x[_qp]*_mag2_z[_qp]*(-((Utility::pow<2>(_mag2_x[_qp]) - 3.0*Utility::pow<2>(_mag2_y[_qp]))*_mag2_z[_qp]) + 2.0*_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + 2.0*Utility::pow<2>(_mag2_y[_qp]) - 2.0*Utility::pow<2>(_mag2_z[_qp])))*_phi[_j][_qp]*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
       }
       else if (jvar == _mag1_x_var)
       {

@@ -1,0 +1,40 @@
+[Tests]
+  [bfo_ground_state]
+    type = CSVDiff
+    input = 'bfo_ground_state.i'
+    csvdiff = 'bfo_ground_state_out.csv'
+  []
+  [bfo_cycloid]
+    type = CSVDiff
+    input = 'bfo_cycloid.i'
+    csvdiff = 'bfo_cycloid_out.csv'
+  []
+  [bfo_cycloid_backaction]
+    type = CSVDiff
+    input = 'bfo_cycloid_backaction.i'
+    csvdiff = 'bfo_cycloid_backaction_out.csv'
+  []
+  [bfo_cycloid_backaction_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_cycloid_backaction.i'
+    cli_args = 'nx=2 Executioner/num_steps=1 Executioner/TimeStepper/dt=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 50
+    max_parallel = 1
+    max_threads = 1
+  []
+  [bfo_cycloid_surface]
+    type = CSVDiff
+    input = 'bfo_cycloid_surface.i'
+    csvdiff = 'bfo_cycloid_surface_out.csv'
+  []
+  [bfo_cycloid_surface_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_cycloid_surface.i'
+    cli_args = 'D=2 Executioner/num_steps=1 Executioner/TimeStepper/dt=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 50
+    max_parallel = 1
+    max_threads = 1
+  []
+[]

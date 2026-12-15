@@ -45,12 +45,22 @@ explicitly for the two sublattices $\eta = 1,2$. The effective field is evaluate
   \end{aligned}
 \end{equation}
 
-Substituting our expressions for $H_{k\eta}^\mathrm{DMI}$, we have, 
+Substituting our expressions for $H_{k\eta}^\mathrm{DMI}$ into this equation gives the residual.
+
+!alert note title=Sign of the energy
+With the sign convention of the LLG equation above, the residual of this kernel derives from
+$f_\mathrm{DMI} = -8 D_0\, \mathbf{A} \cdot (\mathbf{m}_1 \times \mathbf{m}_2) = -4 D_0\, \mathbf{A} \cdot (\mathbf{L} \times \mathbf{m})$,
+the opposite sign to the expression written above. [AFMSublatticeDMIEnergy](source/postprocessors/AFMSublatticeDMIEnergy.md)
+integrates this energy.
+
+The residual is linear in $\mathbf{A}$, so the off-diagonal Jacobian with respect to a coupled (nonlinear) $\mathbf{A}$ is
+exact. The force of the same energy on $\mathbf{A}$ is
+[AFMSublatticeDMInteractionTiltDerivative](source/kernels/AFMSublatticeDMInteractionTiltDerivative.md).
 
 
 ## Example Input File Syntax
 
-!! Describe and include an example of how to use the AFMSublatticeDMInteraction object.
+!listing test/tests/bfo/bfo_macrospin.i block=Kernels
 
 !syntax parameters /Kernels/AFMSublatticeDMInteraction
 
