@@ -72,6 +72,7 @@ FerretApp::registerAll(Factory & factory, ActionFactory & action_factory, Syntax
 //#endif
 
   syntax.registerActionSyntax("CubicParentFEPhaseFieldAction", "Ferret/CubicParentFEPhaseField");
+  syntax.registerActionSyntax("CubicParentBFOPhaseFieldAction", "Ferret/CubicParentBFOPhaseField");
 
 }
 
