@@ -44,6 +44,9 @@ protected:
   const unsigned int _mag2_x_var;
   const unsigned int _mag2_y_var;
   const unsigned int _mag2_z_var;
+  const unsigned int _polar_x_var;
+  const unsigned int _polar_y_var;
+  const unsigned int _polar_z_var;
   const VariableValue & _mag1_x;
   const VariableValue & _mag1_y;
   const VariableValue & _mag1_z;

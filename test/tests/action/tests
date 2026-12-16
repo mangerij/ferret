@@ -29,4 +29,22 @@
     max_parallel = 1
     max_threads = 1
   [../]
+  [./bfo_polar_elastic_action]
+    type = CSVDiff
+    input = 'BFO_polar_elastic.i'
+    csvdiff = 'BFO_polar_elastic_out.csv'
+    abs_zero = 1e-8
+  [../]
+  [./bfo_gafm_action]
+    type = CSVDiff
+    input = 'BFO_gafm.i'
+    csvdiff = 'BFO_gafm_out.csv'
+    abs_zero = 1e-7
+  [../]
+  [./bfo_cycloidal_action]
+    type = CSVDiff
+    input = 'BFO_cycloidal.i'
+    csvdiff = 'BFO_cycloidal_out.csv'
+    abs_zero = 1e-8
+  [../]
 []

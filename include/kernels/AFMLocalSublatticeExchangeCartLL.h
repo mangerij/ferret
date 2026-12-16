@@ -24,6 +24,22 @@
 
 #include "Kernel.h"
 
+/**
+ * LLG residual of the inter-sublattice gradient exchange
+ *
+ *     E = -2 Ae grad(m1) : grad(m2)
+ *
+ * which together with ExchangeCartLL (Ae|grad m1|^2 + Ae|grad m2|^2) gives the
+ * Neel-vector stiffness Ae|grad L|^2 reported by AFMExchangeStiffnessEnergy.
+ * For the sublattice this kernel acts on (m), the other one (n) supplies the
+ * effective field B = -dE/dm = -2 Ae lap(n), and the residual is the weak form of
+ *
+ *     gamma/(1+alpha^2) [ m x B + alpha m x (m x B) ]
+ *
+ * integrated by parts once. Both the grad_test and the test pieces of that
+ * integration are kept, so the damping torque is exactly alpha[m(m.B) - |m|^2 B]
+ * and |m| is conserved.
+ */
 class  AFMLocalSublatticeExchangeCartLL: public Kernel
 {
 public:

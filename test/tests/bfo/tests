@@ -1,0 +1,127 @@
+[Tests]
+  [bulk_ppp]
+    type = CSVDiff
+    input = 'bfo_bulk.i'
+    cli_args = 'sx=1 sy=1 sz=1 Outputs/file_base=bulk_ppp'
+    csvdiff = 'bulk_ppp.csv'
+  []
+  [bulk_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_bulk.i'
+    cli_args = 'sy=-1 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-1
+    max_parallel = 1
+    max_threads = 1
+  []
+  [bulk_clamped_ppp]
+    type = CSVDiff
+    input = 'bfo_bulk_clamped.i'
+    cli_args = 'Outputs/file_base=bulk_clamped_ppp'
+    csvdiff = 'bulk_clamped_ppp.csv'
+    abs_zero = 1e-6
+  []
+  [bulk_clamped_mpm]
+    type = CSVDiff
+    input = 'bfo_bulk_clamped.i'
+    cli_args = 'sx=-1 sz=-1 Outputs/file_base=bulk_clamped_mpm'
+    csvdiff = 'bulk_clamped_mpm.csv'
+    abs_zero = 1e-6
+  []
+  [film_compressive]
+    type = CSVDiff
+    input = 'bfo_film_001.i'
+    cli_args = 'um=-0.0139 Outputs/file_base=film_compressive'
+    csvdiff = 'film_compressive.csv'
+  []
+  [film_matched]
+    type = CSVDiff
+    input = 'bfo_film_001.i'
+    cli_args = 'um=0.0115852583 Outputs/file_base=film_matched'
+    csvdiff = 'film_matched.csv'
+  []
+  [film_tensile]
+    type = CSVDiff
+    input = 'bfo_film_001.i'
+    cli_args = 'um=0.02 Outputs/file_base=film_tensile'
+    csvdiff = 'film_tensile.csv'
+  []
+  [film_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_film_001.i'
+    cli_args = 'um=0.02 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-1
+    max_parallel = 1
+    max_threads = 1
+  []
+  [macrospin_ppp]
+    type = CSVDiff
+    input = 'bfo_macrospin.i'
+    cli_args = 'sx=1 sy=1 sz=1 Outputs/file_base=macrospin_ppp'
+    csvdiff = 'macrospin_ppp.csv'
+    abs_zero = 1e-7
+  []
+  [macrospin_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_macrospin.i'
+    cli_args = 'sy=-1 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1
+    max_parallel = 1
+    max_threads = 1
+  []
+  [wall_2_1]
+    type = CSVDiff
+    input = 'bfo_wall_100.i'
+    cli_args = 'sPx=1 sPy=-1 sPz=-1 sAx=-1 sAy=1 sAz=1 Outputs/file_base=wall_2_1'
+    csvdiff = 'wall_2_1.csv'
+    abs_zero = 1e-8
+  []
+  [wall_0_3]
+    type = CSVDiff
+    input = 'bfo_wall_100.i'
+    cli_args = 'sPx=1 sPy=1 sPz=1 sAx=-1 sAy=-1 sAz=-1 Outputs/file_base=wall_0_3'
+    csvdiff = 'wall_0_3.csv'
+    abs_zero = 1e-8
+  []
+  [wall_1_1]
+    type = CSVDiff
+    input = 'bfo_wall_100.i'
+    cli_args = 'sPx=1 sPy=1 sPz=-1 sAx=1 sAy=1 sAz=-1 Outputs/file_base=wall_1_1'
+    csvdiff = 'wall_1_1.csv'
+    abs_zero = 1e-8
+  []
+  [wall_1_2]
+    type = CSVDiff
+    input = 'bfo_wall_100.i'
+    cli_args = 'sPx=1 sPy=1 sPz=-1 sAx=-1 sAy=-1 sAz=1 Outputs/file_base=wall_1_2'
+    csvdiff = 'wall_1_2.csv'
+    abs_zero = 1e-8
+  []
+  [wall_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_wall_100.i'
+    cli_args = 'hf=0.2 hm=0.5 hc=1 w=0.3 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-1
+    max_parallel = 1
+    max_threads = 1
+  []
+  [cycloid_lattice_0K]
+    type = CSVDiff
+    input = 'bfo_cycloid_lattice.i'
+    cli_args = 'Outputs/file_base=cycloid_lattice_0K'
+    csvdiff = 'cycloid_lattice_0K.csv'
+    abs_zero = 1e-8
+  []
+  [cycloid_jacobian]
+    type = PetscJacobianTester
+    input = 'bfo_cycloid_lattice.i'
+    cli_args = 'nx=8 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-8
+    difference_tol = 1e3
+    max_parallel = 1
+    max_threads = 1
+  []
+[]

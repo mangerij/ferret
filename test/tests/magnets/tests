@@ -113,6 +113,22 @@
     max_threads = 1
   [../]
 
+  [./sp5_tpti]
+    type = 'Exodiff'
+    input = 'sp5_tpti.i'
+    exodiff = 'out_sp5_tpti.e'
+    max_parallel = 1
+    max_threads = 1
+  [../]
+
+  [./tangent_plane_llg]
+    type = 'CSVDiff'
+    input = 'tangent_plane_llg.i'
+    csvdiff = 'out_tangent_plane_llg.csv'
+    max_parallel = 1
+    max_threads = 1
+  [../]
+
   [./sp7]
     type = 'CSVDiff'
     input = 'sp7.i'

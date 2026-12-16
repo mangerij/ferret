@@ -58,6 +58,9 @@ AFMSublatticeDMInteraction::AFMSublatticeDMInteraction(const InputParameters & p
    _mag2_x(coupledValue("mag2_x")),
    _mag2_y(coupledValue("mag2_y")),
    _mag2_z(coupledValue("mag2_z")),
+   _antiphase_A_x_var(coupled("antiphase_A_x")),
+   _antiphase_A_y_var(coupled("antiphase_A_y")),
+   _antiphase_A_z_var(coupled("antiphase_A_z")),
    _antiphase_A_x(coupledValue("antiphase_A_x")),
    _antiphase_A_y(coupledValue("antiphase_A_y")),
    _antiphase_A_z(coupledValue("antiphase_A_z")),
@@ -68,22 +71,23 @@ AFMSublatticeDMInteraction::AFMSublatticeDMInteraction(const InputParameters & p
 }
 
 
+//  The residual is linear in A, so dR/dA_k = dmCoefficient(e_k)
 Real
-AFMSublatticeDMInteraction::computeQpResidual()
+AFMSublatticeDMInteraction::dmCoefficient(Real Ax, Real Ay, Real Az)
 {
   if (_mag_sub == 0)
   {
     if (_component == 0)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(_antiphase_A_z[_qp]*_mag1_z[_qp]*_mag2_x[_qp] - _alpha[_qp]*_antiphase_A_z[_qp]*(_mag1_x[_qp]*_mag1_y[_qp]*_mag2_x[_qp] + (Utility::pow<2>(_mag1_y[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_y[_qp]) - _antiphase_A_x[_qp]*(_mag1_y[_qp]*_mag2_y[_qp] + _alpha[_qp]*_mag1_x[_qp]*_mag1_z[_qp]*_mag2_y[_qp] - _alpha[_qp]*_mag1_x[_qp]*_mag1_y[_qp]*_mag2_z[_qp] + _mag1_z[_qp]*_mag2_z[_qp]) + _antiphase_A_y[_qp]*(_mag1_y[_qp]*_mag2_x[_qp] + _alpha[_qp]*Utility::pow<2>(_mag1_y[_qp])*_mag2_z[_qp] + _alpha[_qp]*_mag1_z[_qp]*(_mag1_x[_qp]*_mag2_x[_qp] + _mag1_z[_qp]*_mag2_z[_qp])))*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(Az*_mag1_z[_qp]*_mag2_x[_qp] - _alpha[_qp]*Az*(_mag1_x[_qp]*_mag1_y[_qp]*_mag2_x[_qp] + (Utility::pow<2>(_mag1_y[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_y[_qp]) - Ax*(_mag1_y[_qp]*_mag2_y[_qp] + _alpha[_qp]*_mag1_x[_qp]*_mag1_z[_qp]*_mag2_y[_qp] - _alpha[_qp]*_mag1_x[_qp]*_mag1_y[_qp]*_mag2_z[_qp] + _mag1_z[_qp]*_mag2_z[_qp]) + Ay*(_mag1_y[_qp]*_mag2_x[_qp] + _alpha[_qp]*Utility::pow<2>(_mag1_y[_qp])*_mag2_z[_qp] + _alpha[_qp]*_mag1_z[_qp]*(_mag1_x[_qp]*_mag2_x[_qp] + _mag1_z[_qp]*_mag2_z[_qp]))))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else if (_component == 1)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*((_antiphase_A_x[_qp]*_mag1_x[_qp] + _antiphase_A_z[_qp]*_mag1_z[_qp])*_mag2_y[_qp] - _antiphase_A_y[_qp]*(_mag1_z[_qp]*(-(_alpha[_qp]*_mag1_y[_qp]*_mag2_x[_qp]) + _mag2_z[_qp]) + _mag1_x[_qp]*(_mag2_x[_qp] + _alpha[_qp]*_mag1_y[_qp]*_mag2_z[_qp])) + _alpha[_qp]*(_antiphase_A_z[_qp]*(Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_x[_qp] + _antiphase_A_z[_qp]*_mag1_x[_qp]*_mag1_y[_qp]*_mag2_y[_qp] - _antiphase_A_x[_qp]*(_mag1_y[_qp]*_mag1_z[_qp]*_mag2_y[_qp] + (Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_z[_qp])))*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*((Ax*_mag1_x[_qp] + Az*_mag1_z[_qp])*_mag2_y[_qp] - Ay*(_mag1_z[_qp]*(-(_alpha[_qp]*_mag1_y[_qp]*_mag2_x[_qp]) + _mag2_z[_qp]) + _mag1_x[_qp]*(_mag2_x[_qp] + _alpha[_qp]*_mag1_y[_qp]*_mag2_z[_qp])) + _alpha[_qp]*(Az*(Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_x[_qp] + Az*_mag1_x[_qp]*_mag1_y[_qp]*_mag2_y[_qp] - Ax*(_mag1_y[_qp]*_mag1_z[_qp]*_mag2_y[_qp] + (Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_z[_qp]))*_mag2_z[_qp]))))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else if (_component == 2)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(-(_antiphase_A_z[_qp]*(_mag1_y[_qp]*(_alpha[_qp]*_mag1_z[_qp]*_mag2_x[_qp] + _mag2_y[_qp]) + _mag1_x[_qp]*(_mag2_x[_qp] - _alpha[_qp]*_mag1_z[_qp]*_mag2_y[_qp]))) + _antiphase_A_y[_qp]*_mag1_y[_qp]*_mag2_z[_qp] - _alpha[_qp]*_antiphase_A_y[_qp]*((Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_y[_qp]))*_mag2_x[_qp] + _mag1_x[_qp]*_mag1_z[_qp]*_mag2_z[_qp]) + _antiphase_A_x[_qp]*(_alpha[_qp]*Utility::pow<2>(_mag1_x[_qp])*_mag2_y[_qp] + _mag1_x[_qp]*_mag2_z[_qp] + _alpha[_qp]*_mag1_y[_qp]*(_mag1_y[_qp]*_mag2_y[_qp] + _mag1_z[_qp]*_mag2_z[_qp])))*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(-(Az*(_mag1_y[_qp]*(_alpha[_qp]*_mag1_z[_qp]*_mag2_x[_qp] + _mag2_y[_qp]) + _mag1_x[_qp]*(_mag2_x[_qp] - _alpha[_qp]*_mag1_z[_qp]*_mag2_y[_qp]))) + Ay*_mag1_y[_qp]*_mag2_z[_qp] - _alpha[_qp]*Ay*((Utility::pow<2>(_mag1_x[_qp]) + Utility::pow<2>(_mag1_y[_qp]))*_mag2_x[_qp] + _mag1_x[_qp]*_mag1_z[_qp]*_mag2_z[_qp]) + Ax*(_alpha[_qp]*Utility::pow<2>(_mag1_x[_qp])*_mag2_y[_qp] + _mag1_x[_qp]*_mag2_z[_qp] + _alpha[_qp]*_mag1_y[_qp]*(_mag1_y[_qp]*_mag2_y[_qp] + _mag1_z[_qp]*_mag2_z[_qp]))))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else
       return 0.0;
@@ -92,21 +96,27 @@ AFMSublatticeDMInteraction::computeQpResidual()
   {
     if (_component == 0)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(_alpha[_qp]*_antiphase_A_z[_qp]*_mag1_x[_qp]*_mag2_x[_qp]*_mag2_y[_qp] - _antiphase_A_z[_qp]*_mag1_x[_qp]*_mag2_z[_qp] + _antiphase_A_x[_qp]*_mag1_z[_qp]*(-(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp]) + _mag2_z[_qp]) + _antiphase_A_x[_qp]*_mag1_y[_qp]*(_mag2_y[_qp] + _alpha[_qp]*_mag2_x[_qp]*_mag2_z[_qp]) + _alpha[_qp]*_antiphase_A_z[_qp]*_mag1_y[_qp]*(Utility::pow<2>(_mag2_y[_qp]) + Utility::pow<2>(_mag2_z[_qp])) - _antiphase_A_y[_qp]*(_mag1_x[_qp]*(_mag2_y[_qp] + _alpha[_qp]*_mag2_x[_qp]*_mag2_z[_qp]) + _alpha[_qp]*_mag1_z[_qp]*(Utility::pow<2>(_mag2_y[_qp]) + Utility::pow<2>(_mag2_z[_qp]))))*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(_alpha[_qp]*Az*_mag1_x[_qp]*_mag2_x[_qp]*_mag2_y[_qp] - Az*_mag1_x[_qp]*_mag2_z[_qp] + Ax*_mag1_z[_qp]*(-(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp]) + _mag2_z[_qp]) + Ax*_mag1_y[_qp]*(_mag2_y[_qp] + _alpha[_qp]*_mag2_x[_qp]*_mag2_z[_qp]) + _alpha[_qp]*Az*_mag1_y[_qp]*(Utility::pow<2>(_mag2_y[_qp]) + Utility::pow<2>(_mag2_z[_qp])) - Ay*(_mag1_x[_qp]*(_mag2_y[_qp] + _alpha[_qp]*_mag2_x[_qp]*_mag2_z[_qp]) + _alpha[_qp]*_mag1_z[_qp]*(Utility::pow<2>(_mag2_y[_qp]) + Utility::pow<2>(_mag2_z[_qp])))))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else if (_component == 1)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(-(_antiphase_A_z[_qp]*_mag1_y[_qp]*(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp] + _mag2_z[_qp])) + _antiphase_A_y[_qp]*_mag1_z[_qp]*(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp] + _mag2_z[_qp]) + _antiphase_A_y[_qp]*_mag1_x[_qp]*(_mag2_x[_qp] - _alpha[_qp]*_mag2_y[_qp]*_mag2_z[_qp]) + _antiphase_A_x[_qp]*_mag1_y[_qp]*(-_mag2_x[_qp] + _alpha[_qp]*_mag2_y[_qp]*_mag2_z[_qp]) - _alpha[_qp]*_antiphase_A_z[_qp]*_mag1_x[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_z[_qp])) + _alpha[_qp]*_antiphase_A_x[_qp]*_mag1_z[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_z[_qp])))*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(-(Az*_mag1_y[_qp]*(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp] + _mag2_z[_qp])) + Ay*_mag1_z[_qp]*(_alpha[_qp]*_mag2_x[_qp]*_mag2_y[_qp] + _mag2_z[_qp]) + Ay*_mag1_x[_qp]*(_mag2_x[_qp] - _alpha[_qp]*_mag2_y[_qp]*_mag2_z[_qp]) + Ax*_mag1_y[_qp]*(-_mag2_x[_qp] + _alpha[_qp]*_mag2_y[_qp]*_mag2_z[_qp]) - _alpha[_qp]*Az*_mag1_x[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_z[_qp])) + _alpha[_qp]*Ax*_mag1_z[_qp]*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_z[_qp]))))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else if (_component == 2)
     {
-      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(_antiphase_A_z[_qp]*_mag1_x[_qp]*_mag2_x[_qp] - _antiphase_A_x[_qp]*_mag1_z[_qp]*_mag2_x[_qp] + _antiphase_A_z[_qp]*_mag1_y[_qp]*_mag2_y[_qp] - _antiphase_A_y[_qp]*_mag1_z[_qp]*_mag2_y[_qp] + _alpha[_qp]*(_antiphase_A_y[_qp]*_mag1_x[_qp] - _antiphase_A_x[_qp]*_mag1_y[_qp])*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_y[_qp])) + _alpha[_qp]*(-(_antiphase_A_z[_qp]*_mag1_y[_qp]*_mag2_x[_qp]) + _antiphase_A_y[_qp]*_mag1_z[_qp]*_mag2_x[_qp] + _antiphase_A_z[_qp]*_mag1_x[_qp]*_mag2_y[_qp] - _antiphase_A_x[_qp]*_mag1_z[_qp]*_mag2_y[_qp])*_mag2_z[_qp])*_test[_i][_qp])/(1.0 + Utility::pow<2>(_alpha[_qp]));
+      return (8.0*_D0[_qp]*_g0mu0Ms[_qp]*(Az*_mag1_x[_qp]*_mag2_x[_qp] - Ax*_mag1_z[_qp]*_mag2_x[_qp] + Az*_mag1_y[_qp]*_mag2_y[_qp] - Ay*_mag1_z[_qp]*_mag2_y[_qp] + _alpha[_qp]*(Ay*_mag1_x[_qp] - Ax*_mag1_y[_qp])*(Utility::pow<2>(_mag2_x[_qp]) + Utility::pow<2>(_mag2_y[_qp])) + _alpha[_qp]*(-(Az*_mag1_y[_qp]*_mag2_x[_qp]) + Ay*_mag1_z[_qp]*_mag2_x[_qp] + Az*_mag1_x[_qp]*_mag2_y[_qp] - Ax*_mag1_z[_qp]*_mag2_y[_qp])*_mag2_z[_qp]))/(1.0 + Utility::pow<2>(_alpha[_qp]));
     }
     else
       return 0.0;
   }
   else
     return 0.0;
+}
+
+Real
+AFMSublatticeDMInteraction::computeQpResidual()
+{
+  return dmCoefficient(_antiphase_A_x[_qp], _antiphase_A_y[_qp], _antiphase_A_z[_qp]) * _test[_i][_qp];
 }
 
 Real
@@ -153,6 +163,12 @@ AFMSublatticeDMInteraction::computeQpJacobian()
 Real
 AFMSublatticeDMInteraction::computeQpOffDiagJacobian(unsigned int jvar)
 {
+  if (jvar == _antiphase_A_x_var)
+    return dmCoefficient(1.0, 0.0, 0.0) * _phi[_j][_qp] * _test[_i][_qp];
+  if (jvar == _antiphase_A_y_var)
+    return dmCoefficient(0.0, 1.0, 0.0) * _phi[_j][_qp] * _test[_i][_qp];
+  if (jvar == _antiphase_A_z_var)
+    return dmCoefficient(0.0, 0.0, 1.0) * _phi[_j][_qp] * _test[_i][_qp];
   if (_mag_sub == 0)
   {
     if (_component == 0)

@@ -37,6 +37,9 @@ protected:
   virtual Real computeQpJacobian();
   virtual Real computeQpOffDiagJacobian(unsigned int jvar);
 
+  /// residual / test function; linear in A
+  Real dmCoefficient(Real Ax, Real Ay, Real Az);
+
 private:
   const unsigned int _component;
   const unsigned int _mag_sub;
@@ -52,6 +55,9 @@ private:
   const VariableValue & _mag2_x;
   const VariableValue & _mag2_y;
   const VariableValue & _mag2_z;
+  const unsigned int _antiphase_A_x_var;
+  const unsigned int _antiphase_A_y_var;
+  const unsigned int _antiphase_A_z_var;
   const VariableValue & _antiphase_A_x;
   const VariableValue & _antiphase_A_y;
   const VariableValue & _antiphase_A_z;
