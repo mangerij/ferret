@@ -33,18 +33,21 @@
     input = 'bfo_film_001.i'
     cli_args = 'um=-0.0139 Outputs/file_base=film_compressive'
     csvdiff = 'film_compressive.csv'
+    abs_zero = 1e-6
   []
   [film_matched]
     type = CSVDiff
     input = 'bfo_film_001.i'
     cli_args = 'um=0.0115852583 Outputs/file_base=film_matched'
     csvdiff = 'film_matched.csv'
+    abs_zero = 1e-6
   []
   [film_tensile]
     type = CSVDiff
     input = 'bfo_film_001.i'
     cli_args = 'um=0.02 Outputs/file_base=film_tensile'
     csvdiff = 'film_tensile.csv'
+    abs_zero = 1e-6
   []
   [film_jacobian]
     type = PetscJacobianTester

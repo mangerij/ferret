@@ -261,14 +261,16 @@ alphadef = 0.1
   [smp]
     type = SMP
     full = true
-    petsc_options_iname = '-pc_type -snes_rtol -snes_atol'
-    petsc_options_value = 'lu 1e-12 1e-12'
+    petsc_options_iname = '-pc_type'
+    petsc_options_value = 'lu'
   []
 []
 
 [Executioner]
   type = Transient
   solve_type = NEWTON
+  nl_rel_tol = 1e-12
+  nl_abs_tol = 1e-12
   [TimeIntegrator]
     type = TangentPlaneImplicitEuler
     magnetization = 'w_x w_y w_z'
