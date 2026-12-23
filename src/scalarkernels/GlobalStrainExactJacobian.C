@@ -39,6 +39,26 @@ GlobalStrainExactJacobian::GlobalStrainExactJacobian(const InputParameters & par
 {
 }
 
+bool
+GlobalStrainExactJacobian::inactive(unsigned int i) const
+{
+  return !(_periodic_dir(_components[i].first) || _periodic_dir(_components[i].second));
+}
+
+void
+GlobalStrainExactJacobian::computeResidual()
+{
+  GlobalStrain::computeResidual();
+  prepareVectorTag(_assembly, _var.number());
+  for (_i = 0; _i < _local_re.size(); ++_i)
+    if (inactive(_i))
+    {
+      const unsigned int a = _components[_i].first, b = _components[_i].second;
+      _local_re(_i) += _pst_jacobian(a, b, a, b) * _u[_i];
+    }
+  accumulateTaggedLocalResidual();
+}
+
 void
 GlobalStrainExactJacobian::computeJacobian()
 {
@@ -48,9 +68,19 @@ GlobalStrainExactJacobian::computeJacobian()
     {
       const unsigned int a = _components[_i].first, b = _components[_i].second;
       const unsigned int k = _components[_j].first, l = _components[_j].second;
-      // as MOOSE, no periodic-direction check here (avoids a zero pivot)
-      _local_ke(_i, _j) += _pst_jacobian(a, b, k, l);
-      if (k != l)
+      // ComputeGlobalStrain drops the rows of non-periodic directions, so entry j moves eps_kl only
+      // if k is periodic and eps_lk only if l is. An inactive component only has the diagonal of
+      // its own residual C_abab eps_ab
+      const bool pk = _periodic_dir(k), pl = _periodic_dir(l);
+      if (inactive(_i) || inactive(_j))
+      {
+        if (_i == _j)
+          _local_ke(_i, _j) += _pst_jacobian(a, b, a, b);
+        continue;
+      }
+      if (pk)
+        _local_ke(_i, _j) += _pst_jacobian(a, b, k, l);
+      if (k != l && pl)
         _local_ke(_i, _j) += _pst_jacobian(a, b, l, k);
     }
   accumulateTaggedLocalMatrix();

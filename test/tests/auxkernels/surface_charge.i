@@ -780,8 +780,11 @@
 
   type = Transient
   solve_type = 'PJFNK'
-  nl_abs_tol = 1e-8
-  nl_rel_tol = 1e-5
+  # The RandomIC is not periodic, so the periodic constraint rows add to the initial residual of the
+  # first step. Looser tolerances leave an answer that depends on that addition. These tolerances
+  # converge each step to near the round-off floor, which is below 1e-15 here.
+  nl_abs_tol = 1e-13
+  nl_rel_tol = 1e-10
   scheme = 'bdf2'
   dtmin = 1e-13
   dtmax = 0.6

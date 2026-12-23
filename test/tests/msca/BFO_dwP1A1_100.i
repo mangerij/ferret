@@ -812,6 +812,14 @@ h44 = 0.8e-3
     variable = u_z
     value = 0
   [../]
+  # The potential is periodic in every direction, so it is unique only up to a constant. Without a
+  # pin, that constant depends on the initial guess and on the Krylov path.
+  [./centerfix_potential]
+    type = DirichletBC
+    boundary = 100
+    variable = potential_E_int
+    value = 0
+  [../]
 []
 
 [UserObjects]
