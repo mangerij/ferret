@@ -26,10 +26,13 @@
 #include "RankFourTensor.h"
 #include "RankTwoTensor.h"
 
+class GlobalStrainUserObjectInterface;
+
 /**
  * Jacobian-only kernel on a displacement component: the u <-> eps_bar blocks (SCALAR mean strain,
  * MOOSE's GlobalStrain system), which neither StressDivergenceTensors nor the GlobalStrain scalar
- * kernel assembles. Residual and diagonal Jacobian are zero. Assumes translationally periodic cells.
+ * kernel assembles. Residual and diagonal Jacobian are zero. With global_strain_uo the u <- eps_bar block drops
+ * the rows of non-periodic directions, as ComputeGlobalStrain does; without it the cell must be periodic in every direction.
  */
 class GlobalStrainOffDiag : public Kernel
 {
@@ -52,6 +55,7 @@ private:
   const unsigned int _component;
   const unsigned int _global_strain_var;
   const MaterialProperty<RankFourTensor> & _Jacobian_mult;
+  const GlobalStrainUserObjectInterface * const _pst;
   DenseMatrix<Number> _ke_copy;
 };
 
