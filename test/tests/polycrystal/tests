@@ -1,0 +1,50 @@
+[Tests]
+  [bulk_rotated]
+    type = 'CSVDiff'
+    input = 'bulk_rotated.i'
+    csvdiff = 'bulk_rotated_out.csv'
+  []
+  [bulk_rotated_jacobian]
+    type = 'PetscJacobianTester'
+    input = 'bulk_rotated.i'
+    cli_args = 'Materials/elasticity_tensor/euler_angle_1=30 Materials/elasticity_tensor/euler_angle_2=40 Materials/elasticity_tensor/euler_angle_3=50 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-6
+  []
+  [gradient_rotated]
+    type = 'CSVDiff'
+    input = 'gradient_rotated.i'
+    csvdiff = 'gradient_rotated_out.csv'
+  []
+  [gradient_rotated_jacobian]
+    type = 'PetscJacobianTester'
+    input = 'gradient_rotated.i'
+    cli_args = 'Materials/elasticity_tensor/euler_angle_1=30 Materials/elasticity_tensor/euler_angle_2=40 Materials/elasticity_tensor/euler_angle_3=50 Materials/polar_energy/G44P=0.15 Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-6
+  []
+  [bicrystal]
+    type = 'CSVDiff'
+    input = 'bicrystal.i'
+    csvdiff = 'bicrystal_out.csv'
+  []
+  [bicrystal_jacobian]
+    type = 'PetscJacobianTester'
+    input = 'bicrystal.i'
+    cli_args = 'Executioner/num_steps=1 Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-6
+  []
+  [slab_global_strain]
+    type = 'CSVDiff'
+    input = 'slab_global_strain.i'
+    csvdiff = 'slab_global_strain_out.csv'
+  []
+  [slab_global_strain_jacobian]
+    type = 'PetscJacobianTester'
+    input = 'slab_global_strain.i'
+    cli_args = 'Outputs/csv=false'
+    ratio_tol = 1e-7
+    difference_tol = 1e-6
+  []
+[]

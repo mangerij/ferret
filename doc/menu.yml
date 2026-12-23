@@ -10,6 +10,7 @@ Theory:
   Micromagnetic Simulations:   theory/intro_LLG.md
   Finite-Temperature Micromagnetics (LLB):   theory/intro_LLB.md
   Piezoelectricity:   theory/intro_piezo.md
+  Polycrystalline Ferroelectrics:   theory/intro_polycrystal.md
   Thermoelectric Phenomena:   theory/intro_thermo.md
   Optical Properties:   theory/intro_optical.md
 
