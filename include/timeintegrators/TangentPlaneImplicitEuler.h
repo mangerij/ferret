@@ -44,9 +44,11 @@ public:
 
   virtual void preSolve() override;
   virtual void computeTimeDerivatives() override;
+  // Not marked override: newer MOOSE removes this method from TimeIntegrator, and older MOOSE
+  // still requires it
   void computeADTimeDerivatives(ADReal & ad_u_dot,
                                 const dof_id_type & dof,
-                                ADReal & ad_u_dotdot) const override;
+                                ADReal & ad_u_dotdot) const;
   virtual void postResidual(NumericVector<Number> & residual) override;
 
 protected:
